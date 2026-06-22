@@ -1,0 +1,16 @@
+[
+  {
+    "_id": "mock_u_default",
+    "username": "taskuser",
+    "email": "taskuser@example.com",
+    "password": "password123",
+    "createdAt": "2026-06-22T00:00:00.000Z"
+  },
+  {
+    "_id": "mock_u_n8us1fy",
+    "username": "shalini",
+    "email": "shalinisingh1212112@gmail.com",
+    "password": "Shalinu",
+    "createdAt": "2026-06-22T05:33:30.835Z"
+  }
+]

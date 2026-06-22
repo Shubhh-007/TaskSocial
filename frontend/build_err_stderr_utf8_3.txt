@@ -1,0 +1,53 @@
+﻿node.exe : [33m[plugin builtin:vite-reporter] 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([33m[plugin builtin:vite-reporter] :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: 
+https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[31mΓ£ù[39m Build failed in 838ms
+[31merror during build:
+[31mBuild failed with 1 error:
+
+Error: [vite]: Rolldown failed to resolve import "@mui/icons-material/DeleteOutline" from 
+"C:/Users/ASUS/OneDrive/Desktop/SSM/social-post-app/frontend/src/components/PostCard.jsx".
+This is most likely unintended because it can break your application at runtime.
+If you do want to externalize this module explicitly add it to
+`build.rolldownOptions.external`
+    at viteLog (file:///C:/Users/ASUS/OneDrive/Desktop/SSM/social-post-app/frontend/node_modules/vite/dist/node/chunks/
+node.js:33346:57)
+    at 
+file:///C:/Users/ASUS/OneDrive/Desktop/SSM/social-post-app/frontend/node_modules/vite/dist/node/chunks/node.js:33382:71
+    at onwarn (file:///C:/Users/ASUS/OneDrive/Desktop/SSM/social-post-app/frontend/node_modules/@vitejs/plugin-react/di
+st/index.js:40:7)
+    at 
+file:///C:/Users/ASUS/OneDrive/Desktop/SSM/social-post-app/frontend/node_modules/vite/dist/node/chunks/node.js:33382:28
+    at onRollupLog (file:///C:/Users/ASUS/OneDrive/Desktop/SSM/social-post-app/frontend/node_modules/vite/dist/node/chu
+nks/node.js:33377:63)
+    at onLog (file:///C:/Users/ASUS/OneDrive/Desktop/SSM/social-post-app/frontend/node_modules/vite/dist/node/chunks/no
+de.js:33146:4)
+    at file:///C:/Users/ASUS/OneDrive/Desktop/SSM/social-post-app/frontend/node_modules/rolldown/dist/shared/rolldown-b
+uild-CrPk_lZe.mjs:50:26
+    at logger (file:///C:/Users/ASUS/OneDrive/Desktop/SSM/social-post-app/frontend/node_modules/rolldown/dist/shared/ro
+lldown-build-CrPk_lZe.mjs:41:3)[31m
+    at aggregateBindingErrorsIntoJsError (file:///C:/Users/ASUS/OneDrive/Desktop/SSM/social-post-app/frontend/node_modu
+les/rolldown/dist/shared/error-BuvQYXuZ.mjs:48:18)
+    at unwrapBindingResult (file:///C:/Users/ASUS/OneDrive/Desktop/SSM/social-post-app/frontend/node_modules/rolldown/d
+ist/shared/error-BuvQYXuZ.mjs:18:128)
+    at #build (file:///C:/Users/ASUS/OneDrive/Desktop/SSM/social-post-app/frontend/node_modules/rolldown/dist/shared/ro
+lldown-build-CrPk_lZe.mjs:3246:34)
+    at async buildEnvironment (file:///C:/Users/ASUS/OneDrive/Desktop/SSM/social-post-app/frontend/node_modules/vite/di
+st/node/chunks/node.js:33253:64)
+    at async Object.build (file:///C:/Users/ASUS/OneDrive/Desktop/SSM/social-post-app/frontend/node_modules/vite/dist/n
+ode/chunks/node.js:33675:19)
+    at async Object.buildApp (file:///C:/Users/ASUS/OneDrive/Desktop/SSM/social-post-app/frontend/node_modules/vite/dis
+t/node/chunks/node.js:33672:153)
+    at async CAC.<anonymous> 
+(file:///C:/Users/ASUS/OneDrive/Desktop/SSM/social-post-app/frontend/node_modules/vite/dist/node/cli.js:777:3) {
+  errors: [Getter/Setter]
+}[39m
