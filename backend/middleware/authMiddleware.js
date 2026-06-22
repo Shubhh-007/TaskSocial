@@ -1,5 +1,6 @@
 import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
+import { readMockUsers } from '../config/mockUserStore.js';
 
 export const protect = async (req, res, next) => {
   let token;
@@ -17,8 +18,8 @@ export const protect = async (req, res, next) => {
 
       // Check if Mock Mode is active
       if (process.env.MOCK_MODE === 'true') {
-        global.mockUsers = global.mockUsers || [];
-        const user = global.mockUsers.find((u) => u._id === decoded.id);
+        const mockUsers = readMockUsers();
+        const user = mockUsers.find((u) => u._id === decoded.id);
         if (!user) {
           return res.status(401).json({ message: 'Not authorized, user not found' });
         }

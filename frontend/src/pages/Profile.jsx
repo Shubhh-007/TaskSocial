@@ -88,9 +88,9 @@ const Profile = () => {
         <Grid item xs={12} md={4}>
           <Card
             sx={{
-              borderRadius: 6,
-              boxShadow: '0 8px 30px rgba(0,0,0,0.05)',
-              border: '1px solid rgba(0,0,0,0.06)',
+              borderRadius: 2,
+              border: '1px solid #EFEFEF',
+              boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
               overflow: 'hidden',
               position: 'sticky',
               top: 90,
@@ -99,29 +99,29 @@ const Profile = () => {
             {/* Header Banner Gradient */}
             <Box
               sx={{
-                height: 100,
-                background: 'linear-gradient(135deg, #1976d2 0%, #9c27b0 100%)',
+                height: 120,
+                background: 'linear-gradient(135deg, #E4405F 0%, #405DE6 50%, #5B51D8 100%)',
               }}
             />
             <CardContent sx={{ pt: 0, textAlign: 'center', px: 3, pb: 4 }}>
               {/* Avatar overlaying the banner */}
               <Avatar
                 sx={{
-                  width: 90,
-                  height: 90,
+                  width: 100,
+                  height: 100,
                   bgcolor: stringToColor(user.username),
-                  fontSize: '2rem',
+                  fontSize: '2.5rem',
                   fontWeight: 'bold',
                   mx: 'auto',
-                  mt: -6,
+                  mt: -7,
                   border: '4px solid #fff',
-                  boxShadow: '0 4px 14px rgba(0,0,0,0.15)',
+                  boxShadow: '0 6px 20px rgba(228, 64, 95, 0.25)',
                 }}
               >
-                {user.username.substring(0, 2).toUpperCase()}
+                {user.username.substring(0, 1).toUpperCase()}
               </Avatar>
 
-              <Typography variant="h5" fontWeight="900" sx={{ mt: 2, mb: 0.5 }}>
+              <Typography variant="h5" fontWeight="700" sx={{ mt: 2.5, mb: 0.5 }}>
                 {user.username}
               </Typography>
 
@@ -137,40 +137,40 @@ const Profile = () => {
                 <Grid item xs={6}>
                   <Box
                     sx={{
-                      p: 1.5,
-                      borderRadius: 3,
-                      backgroundColor: 'rgba(25, 118, 210, 0.04)',
-                      border: '1px solid rgba(25, 118, 210, 0.08)',
+                      p: 2,
+                      borderRadius: 2,
+                      backgroundColor: '#F5F5F5',
+                      border: '1px solid #EFEFEF',
                     }}
                   >
-                    <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 0.5, mb: 0.5 }}>
-                      <PostAddIcon color="primary" sx={{ fontSize: 20 }} />
-                      <Typography variant="h6" fontWeight="bold">
+                    <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 0.7, mb: 0.5 }}>
+                      <PostAddIcon color="primary" sx={{ fontSize: 22 }} />
+                      <Typography variant="h6" fontWeight="700">
                         {userPosts.length}
                       </Typography>
                     </Box>
                     <Typography variant="caption" color="text.secondary" fontWeight={600}>
-                      Your Posts
+                      Posts
                     </Typography>
                   </Box>
                 </Grid>
                 <Grid item xs={6}>
                   <Box
                     sx={{
-                      p: 1.5,
-                      borderRadius: 3,
-                      backgroundColor: 'rgba(233, 30, 99, 0.04)',
-                      border: '1px solid rgba(233, 30, 99, 0.08)',
+                      p: 2,
+                      borderRadius: 2,
+                      backgroundColor: '#F5F5F5',
+                      border: '1px solid #EFEFEF',
                     }}
                   >
-                    <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 0.5, mb: 0.5 }}>
-                      <FavoriteIcon sx={{ color: 'pink.main', fontSize: 20 }} color="error" />
-                      <Typography variant="h6" fontWeight="bold">
+                    <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 0.7, mb: 0.5 }}>
+                      <FavoriteIcon sx={{ fontSize: 22, color: '#ED4956' }} />
+                      <Typography variant="h6" fontWeight="700">
                         {totalLikes}
                       </Typography>
                     </Box>
                     <Typography variant="caption" color="text.secondary" fontWeight={600}>
-                      Likes Received
+                      Likes
                     </Typography>
                   </Box>
                 </Grid>

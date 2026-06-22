@@ -1,5 +1,8 @@
 import { v2 as cloudinary } from 'cloudinary';
 import Post from '../models/Post.js';
+import User from '../models/User.js';
+import { readMockPosts, saveMockPosts } from '../config/mockPostStore.js';
+import { readMockUsers, saveMockUsers } from '../config/mockUserStore.js';
 
 // Configure Cloudinary
 cloudinary.config({
@@ -26,6 +29,43 @@ const uploadStream = (fileBuffer) => {
   });
 };
 
+const pushNotificationToUser = async ({ ownerId, actorId, actorName, type, postId, postText }) => {
+  if (!ownerId || ownerId.toString() === actorId.toString()) return;
+
+  if (process.env.MOCK_MODE === 'true') {
+    const users = readMockUsers();
+    const owner = users.find((user) => user._id === ownerId);
+    if (!owner) return;
+    owner.notifications = owner.notifications || [];
+    owner.notifications.unshift({
+      _id: 'notif_' + Math.random().toString(36).substring(2, 9),
+      actorId,
+      actorName,
+      type,
+      postId,
+      postText: postText?.slice(0, 80) || '',
+      read: false,
+      createdAt: new Date().toISOString(),
+    });
+    saveMockUsers(users);
+    return;
+  }
+
+  const user = await User.findById(ownerId);
+  if (!user) return;
+
+  user.notifications.unshift({
+    actorId,
+    actorName,
+    type,
+    postId,
+    postText: postText?.slice(0, 80) || '',
+    read: false,
+  });
+
+  await user.save();
+};
+
 // @desc    Create a new post
 // @route   POST /api/posts
 // @access  Private
@@ -42,7 +82,6 @@ export const createPost = async (req, res) => {
     if (process.env.MOCK_MODE === 'true') {
       let imageUrl = '';
       if (req.file) {
-        // Convert the buffer to a Base64 data URL to show a real preview in-memory
         imageUrl = `data:${req.file.mimetype};base64,${req.file.buffer.toString('base64')}`;
       }
 
@@ -58,8 +97,9 @@ export const createPost = async (req, res) => {
         updatedAt: new Date().toISOString(),
       };
 
-      global.mockPosts = global.mockPosts || [];
-      global.mockPosts.unshift(newPost);
+      const posts = readMockPosts();
+      posts.unshift(newPost);
+      saveMockPosts(posts);
 
       return res.status(201).json(newPost);
     }
@@ -104,11 +144,11 @@ export const getPosts = async (req, res) => {
   try {
     // Mock Mode Handler
     if (process.env.MOCK_MODE === 'true') {
-      global.mockPosts = global.mockPosts || [];
+      let posts = readMockPosts();
       
       // Add default posts if empty so the feed has content at first launch
-      if (global.mockPosts.length === 0) {
-        global.mockPosts = [
+      if (posts.length === 0) {
+        posts = [
           {
             _id: 'mock_p_def1',
             userId: 'mock_u_system',
@@ -142,8 +182,9 @@ export const getPosts = async (req, res) => {
         ];
       }
 
-      const totalPosts = global.mockPosts.length;
-      const paginatedPosts = global.mockPosts.slice(skip, skip + limit);
+      const totalPosts = posts.length;
+      const paginatedPosts = posts.slice(skip, skip + limit);
+      saveMockPosts(posts);
 
       return res.json({
         posts: paginatedPosts,
@@ -174,6 +215,27 @@ export const getPosts = async (req, res) => {
   }
 };
 
+// @desc    Get the current user's posts
+// @route   GET /api/posts/me
+// @access  Private
+export const getMyPosts = async (req, res) => {
+  try {
+    if (process.env.MOCK_MODE === 'true') {
+      const mockPosts = readMockPosts();
+      const posts = mockPosts
+        .filter((post) => post.userId.toString() === req.user._id.toString())
+        .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      return res.json({ posts });
+    }
+
+    const posts = await Post.find({ userId: req.user._id }).sort({ createdAt: -1 });
+    res.json({ posts });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: 'Server error retrieving your posts' });
+  }
+};
+
 // @desc    Like or unlike a post
 // @route   PUT /api/posts/:id/like
 // @access  Private
@@ -181,8 +243,8 @@ export const likePost = async (req, res) => {
   try {
     // Mock Mode Handler
     if (process.env.MOCK_MODE === 'true') {
-      global.mockPosts = global.mockPosts || [];
-      const post = global.mockPosts.find((p) => p._id === req.params.id);
+      const mockPosts = readMockPosts();
+      const post = mockPosts.find((p) => p._id === req.params.id);
 
       if (!post) {
         return res.status(404).json({ message: 'Post not found' });
@@ -199,7 +261,17 @@ export const likePost = async (req, res) => {
           userId: req.user._id,
           username: req.user.username,
         });
+        await pushNotificationToUser({
+          ownerId: post.userId,
+          actorId: req.user._id,
+          actorName: req.user.username,
+          type: 'like',
+          postId: post._id,
+          postText: post.text,
+        });
       }
+
+      saveMockPosts(mockPosts);
       return res.json(post);
     }
 
@@ -222,6 +294,14 @@ export const likePost = async (req, res) => {
       post.likes.push({
         userId: req.user._id,
         username: req.user.username,
+      });
+      await pushNotificationToUser({
+        ownerId: post.userId,
+        actorId: req.user._id,
+        actorName: req.user.username,
+        type: 'like',
+        postId: post._id,
+        postText: post.text,
       });
     }
 
@@ -246,8 +326,8 @@ export const commentPost = async (req, res) => {
   try {
     // Mock Mode Handler
     if (process.env.MOCK_MODE === 'true') {
-      global.mockPosts = global.mockPosts || [];
-      const post = global.mockPosts.find((p) => p._id === req.params.id);
+      const mockPosts = readMockPosts();
+      const post = mockPosts.find((p) => p._id === req.params.id);
 
       if (!post) {
         return res.status(404).json({ message: 'Post not found' });
@@ -260,6 +340,15 @@ export const commentPost = async (req, res) => {
         comment: comment.trim(),
         createdAt: new Date().toISOString(),
       });
+      await pushNotificationToUser({
+        ownerId: post.userId,
+        actorId: req.user._id,
+        actorName: req.user.username,
+        type: 'comment',
+        postId: post._id,
+        postText: post.text,
+      });
+      saveMockPosts(mockPosts);
       return res.json(post);
     }
 
@@ -277,6 +366,15 @@ export const commentPost = async (req, res) => {
     });
 
     await post.save();
+    await pushNotificationToUser({
+      ownerId: post.userId,
+      actorId: req.user._id,
+      actorName: req.user.username,
+      type: 'comment',
+      postId: post._id,
+      postText: post.text,
+    });
+
     res.json(post);
   } catch (error) {
     console.error(error);
@@ -291,20 +389,21 @@ export const deletePost = async (req, res) => {
   try {
     // Mock Mode Handler
     if (process.env.MOCK_MODE === 'true') {
-      global.mockPosts = global.mockPosts || [];
-      const postIndex = global.mockPosts.findIndex((p) => p._id === req.params.id);
+      const posts = readMockPosts();
+      const postIndex = posts.findIndex((p) => p._id === req.params.id);
 
       if (postIndex === -1) {
         return res.status(404).json({ message: 'Post not found' });
       }
 
-      const post = global.mockPosts[postIndex];
+      const post = posts[postIndex];
 
       if (post.userId.toString() !== req.user._id.toString()) {
         return res.status(401).json({ message: 'Not authorized to delete this post' });
       }
 
-      global.mockPosts.splice(postIndex, 1);
+      posts.splice(postIndex, 1);
+      saveMockPosts(posts);
       return res.json({ message: 'Post removed successfully', postId: req.params.id });
     }
 

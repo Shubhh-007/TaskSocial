@@ -90,40 +90,42 @@ const PostCard = ({ post, onPostDeleted, onPostUpdated }) => {
       <Card
         sx={{
           width: '100%',
-          borderRadius: 4,
-          boxShadow: '0 4px 20px rgba(0,0,0,0.04)',
-          border: '1px solid rgba(0,0,0,0.06)',
-          transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+          borderRadius: 2,
+          border: '1px solid #EFEFEF',
+          boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
+          transition: 'all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1)',
           overflow: 'hidden',
           '&:hover': {
-            transform: 'translateY(-4px)',
-            boxShadow: '0 12px 30px rgba(0,0,0,0.08)',
+            boxShadow: '0 16px 48px rgba(0, 0, 0, 0.14)',
+            transform: 'translateY(-6px)',
           },
         }}
       >
+        {/* Header with user avatar and timestamp */}
         <CardHeader
           avatar={
             <Avatar
               sx={{
                 bgcolor: stringToColor(post.username || 'User'),
                 fontWeight: 'bold',
-                boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+                width: 40,
+                height: 40,
               }}
             >
-              {(post.username || 'U').substring(0, 2).toUpperCase()}
+              {(post.username || 'U').substring(0, 1).toUpperCase()}
             </Avatar>
           }
           action={
             isOwner && (
               <Tooltip title="Delete Post">
-                <IconButton onClick={handleDelete} sx={{ color: 'error.light' }}>
-                  <DeleteOutlineIcon />
+                <IconButton onClick={handleDelete} sx={{ color: '#ED4956' }}>
+                  <DeleteOutlineIcon fontSize="small" />
                 </IconButton>
               </Tooltip>
             )
           }
           title={
-            <Typography variant="subtitle1" fontWeight="bold">
+            <Typography variant="subtitle2" fontWeight="bold">
               {post.username}
             </Typography>
           }
@@ -132,95 +134,107 @@ const PostCard = ({ post, onPostDeleted, onPostUpdated }) => {
               {dayjs(post.createdAt).fromNow()}
             </Typography>
           }
+          sx={{ pb: 1.5 }}
         />
 
-        <CardContent sx={{ pt: 0, pb: 1 }}>
-          {post.text && (
+        {/* Post text content */}
+        {post.text && (
+          <CardContent sx={{ pt: 0, pb: post.image ? 0 : 1 }}>
             <Typography
-              variant="body1"
+              variant="body2"
               color="text.primary"
               sx={{
-                fontSize: '1.05rem',
-                lineHeight: 1.6,
+                lineHeight: 1.5,
                 wordBreak: 'break-word',
                 whiteSpace: 'pre-line',
               }}
             >
               {post.text}
             </Typography>
-          )}
-        </CardContent>
-
-        {post.image && (
-          <Box sx={{ px: 2, pb: 1 }}>
-            <CardMedia
-              component="img"
-              image={post.image}
-              alt="Post content"
-              sx={{
-                borderRadius: 3,
-                maxHeight: '480px',
-                objectFit: 'cover',
-                width: '100%',
-                transition: 'transform 0.5s ease',
-                '&:hover': {
-                  transform: 'scale(1.01)',
-                },
-              }}
-            />
-          </Box>
+          </CardContent>
         )}
 
+        {/* Post image - Instagram style */}
+        {post.image && (
+          <CardMedia
+            component="img"
+            image={post.image}
+            alt="Post content"
+            sx={{
+              width: '100%',
+              maxHeight: '480px',
+              objectFit: 'cover',
+              transition: 'transform 0.25s ease',
+              '&:hover': {
+                transform: 'scale(1.01)',
+              },
+            }}
+          />
+        )}
+
+        {/* Likes and Comments Stats - Instagram style */}
+        <Box sx={{ px: 2, py: 1, borderBottom: '1px solid #EFEFEF' }}>
+          {post.likes && post.likes.length > 0 && (
+            <Typography variant="caption" fontWeight="bold" color="text.primary">
+              <FavoriteIcon sx={{ fontSize: 12, mr: 0.5, color: '#ED4956', verticalAlign: 'middle' }} />
+              {post.likes.length} {post.likes.length === 1 ? 'like' : 'likes'}
+            </Typography>
+          )}
+          {post.comments && post.comments.length > 0 && (
+            <Typography variant="caption" color="text.secondary" sx={{ ml: 1 }}>
+              {post.comments.length} {post.comments.length === 1 ? 'comment' : 'comments'}
+            </Typography>
+          )}
+        </Box>
+
+        {/* Action buttons - Instagram style */}
         <CardActions
           disableSpacing
           sx={{
-            px: 2,
-            py: 1.5,
-            borderTop: '1px solid rgba(0,0,0,0.03)',
+            px: 0.5,
+            py: 0.75,
             display: 'flex',
-            gap: 2,
+            gap: 0.5,
           }}
         >
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+          <Tooltip title={isLiked ? 'Unlike' : 'Like'}>
             <IconButton
               aria-label="like post"
               onClick={handleLike}
+              disabled={likeLoading}
               sx={{
-                color: isLiked ? 'error.main' : 'text.secondary',
-                transition: 'transform 0.2s',
+                color: isLiked ? '#ED4956' : '#262626',
+                transition: 'all 0.15s ease',
                 '&:active': {
-                  transform: 'scale(1.3)',
+                  transform: 'scale(1.2)',
                 },
                 '&:hover': {
-                  backgroundColor: isLiked ? 'rgba(211, 47, 47, 0.04)' : 'rgba(0, 0, 0, 0.04)',
+                  backgroundColor: 'rgba(0, 0, 0, 0.04)',
                 },
               }}
             >
-              {isLiked ? <FavoriteIcon /> : <FavoriteBorderIcon />}
+              {isLiked ? (
+                <FavoriteIcon sx={{ fontSize: 24 }} />
+              ) : (
+                <FavoriteBorderIcon sx={{ fontSize: 24 }} />
+              )}
             </IconButton>
-            <Typography variant="body2" color="text.secondary" fontWeight={600}>
-              {post.likes?.length || 0}
-            </Typography>
-          </Box>
+          </Tooltip>
 
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+          <Tooltip title="Comment">
             <IconButton
               aria-label="comment on post"
               onClick={() => setCommentModalOpen(true)}
               sx={{
-                color: 'text.secondary',
+                color: '#262626',
                 '&:hover': {
-                  color: 'primary.main',
-                  backgroundColor: 'rgba(25, 118, 210, 0.04)',
+                  backgroundColor: 'rgba(0, 0, 0, 0.04)',
                 },
               }}
             >
-              <ChatBubbleOutlineIcon />
+              <ChatBubbleOutlineIcon sx={{ fontSize: 24 }} />
             </IconButton>
-            <Typography variant="body2" color="text.secondary" fontWeight={600}>
-              {post.comments?.length || 0}
-            </Typography>
-          </Box>
+          </Tooltip>
         </CardActions>
       </Card>
 

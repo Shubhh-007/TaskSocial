@@ -42,6 +42,7 @@ export const signupUser = async (req, res) => {
         username,
         email,
         password,
+        notifications: [],
         createdAt: new Date().toISOString(),
       };
 

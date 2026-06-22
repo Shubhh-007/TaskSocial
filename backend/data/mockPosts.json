@@ -1,0 +1,57 @@
+[
+  {
+    "_id": "mock_p_dc0qyds",
+    "userId": "mock_u_m0p51r3",
+    "username": "shalini",
+    "text": "yyyy",
+    "image": "",
+    "likes": [
+      {
+        "userId": "mock_u_m0p51r3",
+        "username": "shalini"
+      }
+    ],
+    "comments": [],
+    "createdAt": "2026-06-22T06:48:28.059Z",
+    "updatedAt": "2026-06-22T06:48:28.059Z"
+  },
+  {
+    "_id": "mock_p_def1",
+    "userId": "mock_u_system",
+    "username": "Alex_TaskPlanet",
+    "text": "Welcome to TaskSocial! This app is currently running in local Mock Mode. Try signing up and creating your own post with an image to test it out!",
+    "image": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80",
+    "likes": [
+      {
+        "userId": "mock_u_system",
+        "username": "Alex_TaskPlanet"
+      },
+      {
+        "userId": "mock_u_m0p51r3",
+        "username": "shalini"
+      }
+    ],
+    "comments": [
+      {
+        "_id": "mock_c_def1",
+        "userId": "mock_u_visitor",
+        "username": "Curious_User",
+        "comment": "Wow, this looks beautiful! Dayjs relative time and animations are so smooth.",
+        "createdAt": "2026-06-22T06:00:06.976Z"
+      }
+    ],
+    "createdAt": "2026-06-22T05:10:06.976Z",
+    "updatedAt": "2026-06-22T05:10:06.976Z"
+  },
+  {
+    "_id": "mock_p_def2",
+    "userId": "mock_u_system2",
+    "username": "Sarah_Explorer",
+    "text": "Just finished building the layouts. Styling with rounded cards and custom gradients makes everything look super premium!",
+    "image": "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=600&q=80",
+    "likes": [],
+    "comments": [],
+    "createdAt": "2026-06-22T04:10:06.976Z",
+    "updatedAt": "2026-06-22T04:10:06.976Z"
+  }
+]

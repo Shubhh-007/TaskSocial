@@ -125,9 +125,9 @@ const Home = () => {
             ) : posts.length === 0 ? (
               <Card
                 sx={{
-                  borderRadius: 4,
-                  border: '1px dashed rgba(0,0,0,0.15)',
-                  boxShadow: 'none',
+                  borderRadius: 2,
+                  border: '1px solid #EFEFEF',
+                  boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
                   p: 6,
                   textAlign: 'center',
                 }}

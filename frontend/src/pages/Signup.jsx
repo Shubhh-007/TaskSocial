@@ -118,7 +118,7 @@ const Signup = () => {
                 fontWeight="900"
                 sx={{
                   fontFamily: "'Outfit', 'Inter', sans-serif",
-                  background: 'linear-gradient(45deg, #1976d2 30%, #9c27b0 90%)',
+                  background: 'linear-gradient(135deg, #E4405F 0%, #405DE6 100%)',
                   WebkitBackgroundClip: 'text',
                   WebkitTextFillColor: 'transparent',
                 }}

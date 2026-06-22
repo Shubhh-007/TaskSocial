@@ -22,6 +22,7 @@ import LoginIcon from '@mui/icons-material/Login';
 import PersonAddIcon from '@mui/icons-material/PersonAdd';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
+import NotificationBell from './NotificationBell';
 
 const Navbar = () => {
   const { user, logout } = useContext(AuthContext);
@@ -69,10 +70,9 @@ const Navbar = () => {
     <AppBar
       position="sticky"
       sx={{
-        backgroundColor: 'rgba(255, 255, 255, 0.85)',
-        backdropFilter: 'blur(20px)',
-        borderBottom: '1px solid rgba(0, 0, 0, 0.06)',
-        boxShadow: 'none',
+        backgroundColor: '#FFFFFF',
+        borderBottom: '1px solid #EFEFEF',
+        boxShadow: '0 1px 3px rgba(0, 0, 0, 0.06)',
         color: 'text.primary',
         zIndex: (theme) => theme.zIndex.drawer + 1,
       }}
@@ -91,10 +91,11 @@ const Navbar = () => {
           >
             <TravelExploreIcon
               sx={{
-                fontSize: 32,
-                color: 'primary.main',
-                mr: 1.5,
-                filter: 'drop-shadow(0px 2px 4px rgba(25, 118, 210, 0.2))',
+                fontSize: 28,
+                background: 'linear-gradient(135deg, #E4405F 0%, #405DE6 100%)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                mr: 1.2,
               }}
             />
             <Typography
@@ -104,7 +105,7 @@ const Navbar = () => {
                 fontFamily: "'Outfit', 'Inter', sans-serif",
                 fontWeight: 900,
                 letterSpacing: '.5px',
-                background: 'linear-gradient(45deg, #1976d2 30%, #9c27b0 90%)',
+                background: 'linear-gradient(135deg, #E4405F 0%, #405DE6 100%)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
               }}
@@ -213,7 +214,7 @@ const Navbar = () => {
                 fontFamily: "'Outfit', 'Inter', sans-serif",
                 fontWeight: 900,
                 letterSpacing: '.5px',
-                background: 'linear-gradient(45deg, #1976d2 30%, #9c27b0 90%)',
+                background: 'linear-gradient(135deg, #E4405F 0%, #405DE6 100%)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
               }}
@@ -234,9 +235,9 @@ const Navbar = () => {
                 fontWeight: 600,
                 px: 2,
                 color: location.pathname === '/' ? 'primary.main' : 'text.secondary',
-                backgroundColor: location.pathname === '/' ? 'rgba(25, 118, 210, 0.08)' : 'transparent',
+                backgroundColor: location.pathname === '/' ? 'rgba(228, 64, 95, 0.08)' : 'transparent',
                 '&:hover': {
-                  backgroundColor: location.pathname === '/' ? 'rgba(25, 118, 210, 0.12)' : 'rgba(0, 0, 0, 0.04)',
+                  backgroundColor: location.pathname === '/' ? 'rgba(228, 64, 95, 0.12)' : 'rgba(0, 0, 0, 0.04)',
                 },
               }}
             >
@@ -245,6 +246,7 @@ const Navbar = () => {
 
             {user ? (
               <>
+                <NotificationBell />
                 <Button
                   startIcon={<AccountCircleIcon />}
                   onClick={() => handleNavigate('/profile')}

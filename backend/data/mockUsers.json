@@ -12,5 +12,21 @@
     "email": "shalinisingh1212112@gmail.com",
     "password": "Shalinu",
     "createdAt": "2026-06-22T05:33:30.835Z"
+  },
+  {
+    "_id": "mock_u_29tq90x",
+    "username": "shalini",
+    "email": "shalinisingh121212@gmail.com",
+    "password": "shalini",
+    "notifications": [],
+    "createdAt": "2026-06-22T06:12:46.419Z"
+  },
+  {
+    "_id": "mock_u_m0p51r3",
+    "username": "shalini",
+    "email": "shalinisingh131313@gmail.com",
+    "password": "476ythgvb",
+    "notifications": [],
+    "createdAt": "2026-06-22T06:28:31.363Z"
   }
 ]

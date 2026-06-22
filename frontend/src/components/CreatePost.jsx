@@ -114,12 +114,13 @@ const CreatePost = ({ onPostCreated }) => {
       <Card
         sx={{
           borderRadius: 4,
-          boxShadow: '0 4px 20px rgba(0,0,0,0.04)',
-          border: '1px solid rgba(0,0,0,0.06)',
+          boxShadow: '0 2px 8px rgba(0,0,0,0.06)',
+          border: '1px solid rgba(0,0,0,0.08)',
           textAlign: 'center',
           py: 4,
           px: 2,
-          background: 'linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%)',
+          background: 'linear-gradient(135deg, rgba(228, 64, 95, 0.04) 0%, rgba(64, 93, 230, 0.04) 100%)',
+          transition: 'all 0.3s ease',
         }}
       >
         <LockIcon sx={{ fontSize: 40, color: 'text.secondary', mb: 1.5 }} />
@@ -134,11 +135,11 @@ const CreatePost = ({ onPostCreated }) => {
           color="primary"
           onClick={() => navigate('/login')}
           sx={{
-            borderRadius: 4,
+            borderRadius: 20,
             px: 4,
             textTransform: 'none',
             fontWeight: 'bold',
-            boxShadow: '0 4px 12px rgba(25, 118, 210, 0.2)',
+            boxShadow: '0 4px 12px rgba(228, 64, 95, 0.2)',
           }}
         >
           Log In Now
