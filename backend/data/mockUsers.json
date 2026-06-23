@@ -4,7 +4,19 @@
     "username": "taskuser",
     "email": "taskuser@example.com",
     "password": "password123",
-    "createdAt": "2026-06-22T00:00:00.000Z"
+    "createdAt": "2026-06-22T00:00:00.000Z",
+    "notifications": [
+      {
+        "_id": "notif_nwd4gm4",
+        "actorId": "mock_u_default",
+        "actorName": "taskuser",
+        "type": "like",
+        "postId": "mock_p_xr8kg5a",
+        "postText": "",
+        "read": false,
+        "createdAt": "2026-06-23T04:49:02.965Z"
+      }
+    ]
   },
   {
     "_id": "mock_u_n8us1fy",
@@ -18,7 +30,38 @@
     "username": "shalini",
     "email": "shalinisingh121212@gmail.com",
     "password": "shalini",
-    "notifications": [],
+    "notifications": [
+      {
+        "_id": "notif_0jbpf6g",
+        "actorId": "mock_u_default",
+        "actorName": "taskuser",
+        "type": "like",
+        "postId": "mock_p_m8lfwyl",
+        "postText": "",
+        "read": false,
+        "createdAt": "2026-06-23T04:48:37.382Z"
+      },
+      {
+        "_id": "notif_4w7v7ol",
+        "actorId": "mock_u_default",
+        "actorName": "taskuser",
+        "type": "like",
+        "postId": "mock_p_m8lfwyl",
+        "postText": "",
+        "read": false,
+        "createdAt": "2026-06-23T04:48:06.966Z"
+      },
+      {
+        "_id": "notif_7exywk6",
+        "actorId": "mock_u_29tq90x",
+        "actorName": "shalini",
+        "type": "like",
+        "postId": "mock_p_m8lfwyl",
+        "postText": "",
+        "read": false,
+        "createdAt": "2026-06-23T04:44:56.536Z"
+      }
+    ],
     "createdAt": "2026-06-22T06:12:46.419Z"
   },
   {

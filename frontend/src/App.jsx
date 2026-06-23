@@ -1,4 +1,3 @@
-import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
@@ -40,33 +39,39 @@ const theme = createTheme({
     },
   },
   typography: {
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Roboto, sans-serif",
+    fontFamily: "'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
     h1: {
+      fontFamily: "'Fredoka', 'Outfit', sans-serif",
       fontWeight: 700,
-      fontSize: '2rem',
-      letterSpacing: '-0.8px',
+      fontSize: '2.2rem',
+      letterSpacing: '-0.2px',
     },
     h2: {
+      fontFamily: "'Fredoka', 'Outfit', sans-serif",
       fontWeight: 700,
-      fontSize: '1.75rem',
-      letterSpacing: '-0.6px',
+      fontSize: '1.9rem',
+      letterSpacing: '-0.2px',
     },
     h3: {
+      fontFamily: "'Fredoka', 'Outfit', sans-serif",
       fontWeight: 700,
-      fontSize: '1.5rem',
+      fontSize: '1.6rem',
     },
     h4: {
+      fontFamily: "'Fredoka', 'Outfit', sans-serif",
       fontWeight: 700,
-      fontSize: '1.25rem',
+      fontSize: '1.35rem',
     },
     h5: {
+      fontFamily: "'Fredoka', 'Outfit', sans-serif",
       fontWeight: 700,
-      fontSize: '1.1rem',
-      letterSpacing: '-0.3px',
+      fontSize: '1.15rem',
+      letterSpacing: '-0.1px',
     },
     h6: {
+      fontFamily: "'Fredoka', 'Outfit', sans-serif",
       fontWeight: 600,
-      fontSize: '1rem',
+      fontSize: '1.05rem',
     },
     subtitle1: {
       fontWeight: 600,
@@ -215,10 +220,17 @@ const BoxWrapper = ({ children }) => {
       minHeight: '100vh',
       display: 'flex',
       flexDirection: 'column',
-      background: 'linear-gradient(135deg, #F8F9FA 0%, #F3E7E9 50%, #E8F4F8 100%)',
-      backgroundAttachment: 'fixed',
+      position: 'relative',
+      overflow: 'hidden',
+      background: 'linear-gradient(135deg, #FFF5F7 0%, #F5F7FF 50%, #FFFDF5 100%)',
     }}>
-      {children}
+      {/* Playful Floating Glassmorphism Blobs */}
+      <div className="bg-blob blob-pink" />
+      <div className="bg-blob blob-blue" />
+      <div className="bg-blob blob-yellow" />
+      <div style={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', minHeight: '100vh', width: '100%' }}>
+        {children}
+      </div>
     </div>
   );
 };

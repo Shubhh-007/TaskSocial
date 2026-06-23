@@ -1,10 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, useContext, useCallback } from 'react';
 import {
   Container,
   Box,
   Typography,
   Button,
-  Grid,
   Skeleton,
   Stack,
   Card,
@@ -15,6 +14,8 @@ import CreatePost from '../components/CreatePost';
 import PostCard from '../components/PostCard';
 import api from '../utils/api';
 import { toast } from 'react-toastify';
+import { AuthContext } from '../context/AuthContext';
+import { Link as RouterLink } from 'react-router-dom';
 
 // Loading Skeleton component
 const PostSkeleton = () => (
@@ -46,13 +47,9 @@ const Home = () => {
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
+  const { user } = useContext(AuthContext);
 
-  // Fetch initial posts
-  useEffect(() => {
-    fetchPosts(1, false);
-  }, []);
-
-  const fetchPosts = async (pageNum, isLoadMore = false) => {
+  const fetchPosts = useCallback(async (pageNum, isLoadMore = false) => {
     if (isLoadMore) {
       setLoadingMore(true);
     } else {
@@ -75,7 +72,16 @@ const Home = () => {
       setLoading(false);
       setLoadingMore(false);
     }
-  };
+  }, []);
+
+  // Fetch initial posts
+  useEffect(() => {
+    const initialLoadTimer = setTimeout(() => {
+      void fetchPosts(1, false);
+    }, 0);
+
+    return () => clearTimeout(initialLoadTimer);
+  }, [fetchPosts]);
 
   const handleLoadMore = () => {
     if (page < totalPages) {
@@ -102,10 +108,39 @@ const Home = () => {
 
   return (
     <Container maxWidth="md" sx={{ py: 4 }}>
-      <Grid container spacing={4} justifyContent="center">
-        {/* Main Feed Column */}
-        <Grid item xs={12} md={8}>
+      <Box sx={{ display: 'flex', justifyContent: 'center' }}>
+        <Box sx={{ width: '100%', maxWidth: 900 }}>
           <Stack spacing={3}>
+            {/* Landing Hero for visitors */}
+            {!user && (
+              <Card
+                sx={{
+                  p: 3,
+                  borderRadius: 3,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'flex-start',
+                  gap: 1,
+                  background: 'linear-gradient(135deg, rgba(228,64,95,0.06), rgba(64,93,230,0.04))',
+                  boxShadow: '0 8px 32px rgba(64,93,230,0.06)',
+                }}
+              >
+                <Typography variant="h4" fontWeight={800} sx={{ mb: 0.5 }}>
+                  Welcome to TaskSocial
+                </Typography>
+                <Typography variant="body1" color="text.secondary" sx={{ mb: 1 }}>
+                  A modern, curated social feed for sharing updates, photos, and reactions. Join the community — it only takes a minute.
+                </Typography>
+                <Box sx={{ display: 'flex', gap: 1 }}>
+                  <Button component={RouterLink} to="/signup" variant="contained" color="primary">
+                    Get Started
+                  </Button>
+                  <Button component={RouterLink} to="/login" variant="outlined" color="primary">
+                    Log In
+                  </Button>
+                </Box>
+              </Card>
+            )}
             {/* Create Post Section */}
             <CreatePost onPostCreated={handlePostCreated} />
 
@@ -176,8 +211,8 @@ const Home = () => {
               </Stack>
             )}
           </Stack>
-        </Grid>
-      </Grid>
+        </Box>
+      </Box>
     </Container>
   );
 };

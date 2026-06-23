@@ -1,4 +1,4 @@
-import React, { useState, useRef, useContext } from 'react';
+import { useState, useRef, useContext } from 'react';
 import {
   Card,
   CardContent,
@@ -10,6 +10,7 @@ import {
   CardActions,
   CircularProgress,
   Typography,
+  Chip,
 } from '@mui/material';
 import ImageIcon from '@mui/icons-material/Image';
 import CancelIcon from '@mui/icons-material/Cancel';
@@ -113,21 +114,21 @@ const CreatePost = ({ onPostCreated }) => {
     return (
       <Card
         sx={{
-          borderRadius: 4,
-          boxShadow: '0 2px 8px rgba(0,0,0,0.06)',
-          border: '1px solid rgba(0,0,0,0.08)',
+          borderRadius: 5,
+          boxShadow: '0 12px 40px rgba(17,24,39,0.08)',
+          border: '1px solid rgba(0,0,0,0.06)',
           textAlign: 'center',
-          py: 4,
-          px: 2,
-          background: 'linear-gradient(135deg, rgba(228, 64, 95, 0.04) 0%, rgba(64, 93, 230, 0.04) 100%)',
-          transition: 'all 0.3s ease',
+          py: 5,
+          px: 3,
+          background: 'linear-gradient(135deg, rgba(228, 64, 95, 0.06) 0%, rgba(64, 93, 230, 0.06) 100%)',
         }}
       >
-        <LockIcon sx={{ fontSize: 40, color: 'text.secondary', mb: 1.5 }} />
-        <Typography variant="h6" fontWeight="bold" gutterBottom>
+        <Chip label="Post composer" sx={{ mb: 2, fontWeight: 700 }} />
+        <LockIcon sx={{ fontSize: 44, color: 'text.secondary', mb: 1.5 }} />
+        <Typography variant="h5" fontWeight={900} gutterBottom>
           Share Your Amazing Thoughts!
         </Typography>
-        <Typography variant="body2" color="text.secondary" sx={{ mb: 2.5 }}>
+        <Typography variant="body2" color="text.secondary" sx={{ mb: 2.5, maxWidth: 440, mx: 'auto' }}>
           Join the community to create posts, like, and share comments.
         </Typography>
         <Button
@@ -151,37 +152,42 @@ const CreatePost = ({ onPostCreated }) => {
   return (
     <Card
       sx={{
-        borderRadius: 4,
-        boxShadow: '0 4px 20px rgba(0,0,0,0.04)',
+        borderRadius: 5,
+        boxShadow: '0 14px 40px rgba(17,24,39,0.08)',
         border: '1px solid rgba(0,0,0,0.06)',
         overflow: 'visible',
+        background: 'linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.94) 100%)',
       }}
     >
-      <CardContent sx={{ pb: 1 }}>
+      <CardContent sx={{ pb: 1.5, pt: 2.25 }}>
         <Box sx={{ display: 'flex', gap: 2, alignItems: 'flex-start' }}>
           <Avatar
             sx={{
               bgcolor: stringToColor(user.username || 'User'),
               fontWeight: 'bold',
               boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+              width: 48,
+              height: 48,
             }}
           >
             {user.username.substring(0, 2).toUpperCase()}
           </Avatar>
           <Box sx={{ flexGrow: 1 }}>
-            <TextField
-              placeholder={`What's on your mind, ${user.username}?`}
-              variant="standard"
-              multiline
-              fullWidth
-              rows={3}
-              value={text}
-              onChange={(e) => setText(e.target.value)}
-              InputProps={{
-                disableUnderline: true,
-                sx: { fontSize: '1.1rem' },
-              }}
-            />
+                      <TextField
+                        placeholder={`What's on your mind, ${user.username}?`}
+                        variant="standard"
+                        multiline
+                        fullWidth
+                        rows={3}
+                        value={text}
+                        onChange={(e) => setText(e.target.value)}
+                        slotProps={{
+                          input: {
+                            disableUnderline: true,
+                            sx: { fontSize: '1.08rem', lineHeight: 1.65, fontWeight: 500 },
+                          },
+                        }}
+                      />
           </Box>
         </Box>
 
@@ -251,9 +257,10 @@ const CreatePost = ({ onPostCreated }) => {
             onClick={() => fileInputRef.current.click()}
             disabled={loading}
             sx={{
-              borderRadius: 4,
+              borderRadius: 999,
               textTransform: 'none',
               fontWeight: 600,
+              px: 1.5,
             }}
           >
             Add Photo
@@ -267,13 +274,13 @@ const CreatePost = ({ onPostCreated }) => {
           disabled={loading || (!text.trim() && !imageFile)}
           endIcon={loading ? null : <SendIcon />}
           sx={{
-            borderRadius: 4,
+            borderRadius: 999,
             px: 3.5,
             textTransform: 'none',
-            fontWeight: 'bold',
-            boxShadow: 'none',
+            fontWeight: 800,
+            boxShadow: '0 10px 24px rgba(228,64,95,0.22)',
             '&:hover': {
-              boxShadow: 'none',
+              boxShadow: '0 14px 30px rgba(228,64,95,0.3)',
             },
           }}
         >

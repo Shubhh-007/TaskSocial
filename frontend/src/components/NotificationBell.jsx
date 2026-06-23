@@ -1,4 +1,4 @@
-import React, { useContext, useState, useEffect } from 'react';
+import { useContext, useState, useEffect, useRef, useCallback } from 'react';
 import {
   IconButton,
   Badge,
@@ -7,40 +7,97 @@ import {
   Box,
   Typography,
   Divider,
-  Chip,
 } from '@mui/material';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import FavoriteIcon from '@mui/icons-material/Favorite';
 import ChatBubbleIcon from '@mui/icons-material/ChatBubble';
 import { AuthContext } from '../context/AuthContext';
 import api from '../utils/api';
+import { toast } from 'react-toastify';
 
 const NotificationBell = () => {
   const { user } = useContext(AuthContext);
   const [anchorEl, setAnchorEl] = useState(null);
   const [notifications, setNotifications] = useState([]);
   const [unreadCount, setUnreadCount] = useState(0);
+  const notificationsRef = useRef([]);
 
-  useEffect(() => {
-    if (user) {
-      fetchNotifications();
-      const interval = setInterval(fetchNotifications, 5000);
-      return () => clearInterval(interval);
-    }
-  }, [user]);
-
-  const fetchNotifications = async () => {
+  const fetchNotifications = useCallback(async () => {
     try {
       const { data } = await api.get('/users/me');
       if (data.user && data.user.notifications) {
-        setNotifications(data.user.notifications);
-        const unread = data.user.notifications.filter((n) => !n.read).length;
+        const nextNotifications = data.user.notifications;
+        const prevNotifications = notificationsRef.current;
+
+        if (prevNotifications && prevNotifications.length > 0) {
+          const oldIds = new Set(prevNotifications.map((n) => String(n._id)));
+          const freshlyAdded = nextNotifications.filter((n) => !oldIds.has(String(n._id)) && !n.read);
+
+          freshlyAdded.forEach((notif) => {
+            const text = notif.type === 'like'
+              ? `👍 ${notif.actorName} liked your post!`
+              : `💬 ${notif.actorName} commented on your post!`;
+
+            toast.info(text, {
+              position: 'bottom-right',
+              autoClose: 4000,
+              hideProgressBar: false,
+              closeOnClick: true,
+              pauseOnHover: true,
+              draggable: true,
+            });
+
+            if (
+              typeof window !== 'undefined' &&
+              'Notification' in window &&
+              Notification.permission === 'granted'
+            ) {
+              const desktopTitle = `TaskSocial: ${notif.actorName}`;
+              const desktopBody = notif.type === 'like'
+                ? `👍 liked your post: "${notif.postText || ''}"`
+                : `💬 commented: "${notif.postText || ''}"`;
+
+              try {
+                new Notification(desktopTitle, {
+                  body: desktopBody,
+                  icon: '/favicon.svg',
+                });
+              } catch (e) {
+                console.error('Desktop notification creation failed:', e);
+              }
+            }
+          });
+        }
+
+        setNotifications(nextNotifications);
+        notificationsRef.current = nextNotifications;
+        const unread = nextNotifications.filter((n) => !n.read).length;
         setUnreadCount(unread);
       }
     } catch (error) {
       console.error('Failed to fetch notifications:', error);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    if (user) {
+      // Request HTML5 desktop notification permissions
+      if (typeof window !== 'undefined' && 'Notification' in window) {
+        if (Notification.permission === 'default') {
+          Notification.requestPermission();
+        }
+      }
+
+      const initialLoadTimer = setTimeout(() => {
+        void fetchNotifications();
+      }, 0);
+      const interval = setInterval(fetchNotifications, 5000);
+      return () => {
+        clearTimeout(initialLoadTimer);
+        clearInterval(interval);
+      };
+    }
+  }, [user, fetchNotifications]);
 
   const handleOpen = (event) => {
     setAnchorEl(event.currentTarget);
@@ -115,13 +172,17 @@ const NotificationBell = () => {
         anchorEl={anchorEl}
         open={Boolean(anchorEl)}
         onClose={handleClose}
-        PaperProps={{
-          sx: {
-            borderRadius: 2,
-            boxShadow: '0 8px 32px rgba(0, 0, 0, 0.12)',
-            minWidth: 320,
-            maxHeight: 400,
-            mt: 1,
+        slotProps={{
+          paper: {
+            sx: {
+              borderRadius: 4,
+              boxShadow: '0 20px 60px rgba(17,24,39,0.16)',
+              minWidth: 320,
+              maxHeight: 400,
+              mt: 1,
+              overflow: 'hidden',
+              border: '1px solid rgba(0,0,0,0.06)',
+            },
           },
         }}
       >
@@ -145,6 +206,7 @@ const NotificationBell = () => {
                     fontWeight: 600,
                     fontSize: '0.85rem',
                     justifyContent: 'center',
+                    py: 1.3,
                   }}
                 >
                   Mark all as read

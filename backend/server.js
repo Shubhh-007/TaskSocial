@@ -5,6 +5,7 @@ import connectDB from './config/db.js';
 import authRoutes from './routes/authRoutes.js';
 import postRoutes from './routes/postRoutes.js';
 import userRoutes from './routes/userRoutes.js';
+import { startMockActivitySimulator } from './services/mockActivitySimulator.js';
 
 // Load environment variables
 dotenv.config();
@@ -49,4 +50,7 @@ const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
   console.log(`Server is running in ${process.env.NODE_ENV || 'development'} mode on port ${PORT}`);
+  if (process.env.MOCK_MODE === 'true') {
+    startMockActivitySimulator();
+  }
 });

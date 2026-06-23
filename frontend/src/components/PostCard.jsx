@@ -1,4 +1,4 @@
-import React, { useState, useContext } from 'react';
+import { useState, useContext } from 'react';
 import {
   Card,
   CardHeader,
@@ -10,6 +10,7 @@ import {
   Typography,
   Box,
   Tooltip,
+  Chip,
 } from '@mui/material';
 import FavoriteIcon from '@mui/icons-material/Favorite';
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
@@ -90,13 +91,14 @@ const PostCard = ({ post, onPostDeleted, onPostUpdated }) => {
       <Card
         sx={{
           width: '100%',
-          borderRadius: 2,
-          border: '1px solid #EFEFEF',
-          boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
+          borderRadius: 5,
+          border: '1px solid rgba(0,0,0,0.06)',
+          boxShadow: '0 10px 30px rgba(17,24,39,0.08)',
           transition: 'all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1)',
           overflow: 'hidden',
+          background: 'linear-gradient(180deg, #FFFFFF 0%, #FFFEFF 100%)',
           '&:hover': {
-            boxShadow: '0 16px 48px rgba(0, 0, 0, 0.14)',
+            boxShadow: '0 18px 50px rgba(17,24,39,0.14)',
             transform: 'translateY(-6px)',
           },
         }}
@@ -108,8 +110,8 @@ const PostCard = ({ post, onPostDeleted, onPostUpdated }) => {
               sx={{
                 bgcolor: stringToColor(post.username || 'User'),
                 fontWeight: 'bold',
-                width: 40,
-                height: 40,
+                width: 46,
+                height: 46,
               }}
             >
               {(post.username || 'U').substring(0, 1).toUpperCase()}
@@ -125,16 +127,19 @@ const PostCard = ({ post, onPostDeleted, onPostUpdated }) => {
             )
           }
           title={
-            <Typography variant="subtitle2" fontWeight="bold">
-              {post.username}
-            </Typography>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+              <Typography variant="subtitle2" fontWeight={800}>
+                {post.username}
+              </Typography>
+              <Chip label="public" size="small" sx={{ height: 20, fontSize: '0.65rem', fontWeight: 700, bgcolor: 'rgba(64,93,230,0.08)', color: 'secondary.main' }} />
+            </Box>
           }
           subheader={
             <Typography variant="caption" color="text.secondary">
               {dayjs(post.createdAt).fromNow()}
             </Typography>
           }
-          sx={{ pb: 1.5 }}
+          sx={{ pb: 1.5, alignItems: 'flex-start' }}
         />
 
         {/* Post text content */}
@@ -174,17 +179,15 @@ const PostCard = ({ post, onPostDeleted, onPostUpdated }) => {
 
         {/* Likes and Comments Stats - Instagram style */}
         <Box sx={{ px: 2, py: 1, borderBottom: '1px solid #EFEFEF' }}>
-          {post.likes && post.likes.length > 0 && (
-            <Typography variant="caption" fontWeight="bold" color="text.primary">
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+            <Typography variant="caption" fontWeight={800} color="text.primary">
               <FavoriteIcon sx={{ fontSize: 12, mr: 0.5, color: '#ED4956', verticalAlign: 'middle' }} />
-              {post.likes.length} {post.likes.length === 1 ? 'like' : 'likes'}
+              {post.likes?.length || 0} {post.likes?.length === 1 ? 'like' : 'likes'}
             </Typography>
-          )}
-          {post.comments && post.comments.length > 0 && (
-            <Typography variant="caption" color="text.secondary" sx={{ ml: 1 }}>
-              {post.comments.length} {post.comments.length === 1 ? 'comment' : 'comments'}
+            <Typography variant="caption" color="text.secondary">
+              {post.comments?.length || 0} {post.comments?.length === 1 ? 'comment' : 'comments'}
             </Typography>
-          )}
+          </Box>
         </Box>
 
         {/* Action buttons - Instagram style */}
@@ -242,7 +245,7 @@ const PostCard = ({ post, onPostDeleted, onPostUpdated }) => {
         open={commentModalOpen}
         onClose={() => setCommentModalOpen(false)}
         post={post}
-        onCommentAdded={onCommentAdded => onPostUpdated(onCommentAdded)}
+        onCommentAdded={(updatedPost) => onPostUpdated(updatedPost)}
       />
     </>
   );

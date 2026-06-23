@@ -30,7 +30,7 @@ const uploadStream = (fileBuffer) => {
 };
 
 const pushNotificationToUser = async ({ ownerId, actorId, actorName, type, postId, postText }) => {
-  if (!ownerId || ownerId.toString() === actorId.toString()) return;
+  if (!ownerId) return;
 
   if (process.env.MOCK_MODE === 'true') {
     const users = readMockUsers();

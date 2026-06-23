@@ -79,11 +79,13 @@ const CommentModal = ({ open, onClose, post, onCommentAdded }) => {
       onClose={onClose}
       fullWidth
       maxWidth="sm"
-      PaperProps={{
-        sx: {
-          borderRadius: 4,
-          padding: 1,
-          boxShadow: '0 8px 32px rgba(0,0,0,0.08)',
+      slotProps={{
+        paper: {
+          sx: {
+            borderRadius: 4,
+            padding: 1,
+            boxShadow: '0 8px 32px rgba(0,0,0,0.08)',
+          },
         },
       }}
     >

@@ -1,4 +1,4 @@
-import React, { useContext, useState, useEffect } from 'react';
+import { useContext, useState, useEffect, useCallback } from 'react';
 import {
   Container,
   Box,
@@ -8,9 +8,7 @@ import {
   Avatar,
   Stack,
   Divider,
-  Grid,
 } from '@mui/material';
-import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import EmailIcon from '@mui/icons-material/Email';
 import PostAddIcon from '@mui/icons-material/PostAdd';
 import FavoriteIcon from '@mui/icons-material/Favorite';
@@ -25,23 +23,11 @@ const Profile = () => {
   const [userPosts, setUserPosts] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    if (user) {
-      fetchUserPosts();
-    }
-  }, [user]);
-
-  const fetchUserPosts = async () => {
+  const fetchUserPosts = useCallback(async () => {
     setLoading(true);
     try {
-      // In a real API we might have a user-specific endpoint,
-      // but since we only have GET /api/posts, we can fetch all and filter,
-      // or we can implement user filter.
-      // Wait, let's fetch all posts and filter by user._id.
-      // Since it's a mini social app, filtering on frontend or fetching a page is fine,
-      // but to be professional, we can fetch all (or pagination) and filter.
-      const { data } = await api.get('/posts?limit=100'); // Fetch a large batch to filter
-      const filtered = data.posts.filter((p) => p.userId === user._id);
+      const { data } = await api.get('/posts?limit=100');
+      const filtered = data.posts.filter((p) => String(p.userId) === String(user._id));
       setUserPosts(filtered);
     } catch (error) {
       console.error(error);
@@ -49,7 +35,17 @@ const Profile = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [user]);
+
+  useEffect(() => {
+    if (user) {
+      const initialLoadTimer = setTimeout(() => {
+        void fetchUserPosts();
+      }, 0);
+
+      return () => clearTimeout(initialLoadTimer);
+    }
+  }, [user, fetchUserPosts]);
 
   const handlePostDeleted = (postId) => {
     setUserPosts((prev) => prev.filter((p) => p._id !== postId));
@@ -83,9 +79,9 @@ const Profile = () => {
 
   return (
     <Container maxWidth="md" sx={{ py: 4 }}>
-      <Grid container spacing={4} justifyContent="center">
+      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '360px 1fr' }, gap: 4, alignItems: 'start' }}>
         {/* Profile Card Column */}
-        <Grid item xs={12} md={4}>
+        <Box>
           <Card
             sx={{
               borderRadius: 2,
@@ -133,8 +129,8 @@ const Profile = () => {
               <Divider sx={{ my: 2.5 }} />
 
               {/* Stats Box */}
-              <Grid container spacing={2}>
-                <Grid item xs={6}>
+              <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 2 }}>
+                <Box>
                   <Box
                     sx={{
                       p: 2,
@@ -153,8 +149,8 @@ const Profile = () => {
                       Posts
                     </Typography>
                   </Box>
-                </Grid>
-                <Grid item xs={6}>
+                </Box>
+                <Box>
                   <Box
                     sx={{
                       p: 2,
@@ -173,14 +169,14 @@ const Profile = () => {
                       Likes
                     </Typography>
                   </Box>
-                </Grid>
-              </Grid>
+                </Box>
+              </Box>
             </CardContent>
           </Card>
-        </Grid>
+        </Box>
 
         {/* User's Posts Feed Column */}
-        <Grid item xs={12} md={8}>
+        <Box>
           <Stack spacing={3}>
             <Typography variant="h6" fontWeight="bold" color="text.primary">
               Your Submissions ({userPosts.length})
@@ -218,8 +214,8 @@ const Profile = () => {
               </Stack>
             )}
           </Stack>
-        </Grid>
-      </Grid>
+        </Box>
+      </Box>
     </Container>
   );
 };

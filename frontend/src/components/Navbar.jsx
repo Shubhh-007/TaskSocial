@@ -1,4 +1,4 @@
-import React, { useContext, useState } from 'react';
+import { useContext, useState } from 'react';
 import {
   AppBar,
   Toolbar,
@@ -70,9 +70,10 @@ const Navbar = () => {
     <AppBar
       position="sticky"
       sx={{
-        backgroundColor: '#FFFFFF',
-        borderBottom: '1px solid #EFEFEF',
-        boxShadow: '0 1px 3px rgba(0, 0, 0, 0.06)',
+        backgroundColor: 'rgba(255,255,255,0.82)',
+        backdropFilter: 'blur(18px)',
+        borderBottom: '1px solid rgba(0,0,0,0.06)',
+        boxShadow: '0 8px 30px rgba(17,24,39,0.08)',
         color: 'text.primary',
         zIndex: (theme) => theme.zIndex.drawer + 1,
       }}
@@ -114,18 +115,55 @@ const Navbar = () => {
             </Typography>
           </Box>
 
-          {/* Mobile Menu Icon */}
-          <Box sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none' } }}>
-            <IconButton
-              size="large"
-              aria-label="menu"
-              aria-controls="menu-appbar"
-              aria-haspopup="true"
-              onClick={handleOpenNavMenu}
-              color="inherit"
+          {/* Mobile Header */}
+          <Box sx={{ display: { xs: 'flex', md: 'none' }, alignItems: 'center', width: '100%', position: 'relative', minHeight: 64 }}>
+            <Box sx={{ flex: '0 0 auto', display: 'flex', alignItems: 'center' }}>
+              <IconButton
+                size="large"
+                aria-label="menu"
+                aria-controls="menu-appbar"
+                aria-haspopup="true"
+                onClick={handleOpenNavMenu}
+                color="inherit"
+                sx={{ ml: -1 }}
+              >
+                <MenuIcon />
+              </IconButton>
+            </Box>
+
+            <Box
+              sx={{
+                position: 'absolute',
+                left: '50%',
+                transform: 'translateX(-50%)',
+                display: 'flex',
+                alignItems: 'center',
+                gap: 1,
+                cursor: 'pointer',
+              }}
+              onClick={() => navigate('/')}
             >
-              <MenuIcon />
-            </IconButton>
+              <TravelExploreIcon sx={{ fontSize: 28, color: 'primary.main' }} />
+              <Typography
+                variant="h6"
+                noWrap
+                sx={{
+                  fontFamily: "'Outfit', 'Inter', sans-serif",
+                  fontWeight: 900,
+                  letterSpacing: '.5px',
+                  background: 'linear-gradient(135deg, #E4405F 0%, #405DE6 100%)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                }}
+              >
+                TaskSocial
+              </Typography>
+            </Box>
+
+            <Box sx={{ flex: '0 0 auto', marginLeft: 'auto', display: 'flex', alignItems: 'center' }}>
+              {user && <NotificationBell />}
+            </Box>
+
             <Menu
               id="menu-appbar"
               anchorEl={anchorElNav}
@@ -140,13 +178,15 @@ const Navbar = () => {
               }}
               open={Boolean(anchorElNav)}
               onClose={handleCloseNavMenu}
-              PaperProps={{
-                sx: {
-                  mt: 1.5,
-                  borderRadius: 3,
-                  boxShadow: '0 8px 30px rgba(0,0,0,0.1)',
-                  minWidth: 200,
-                  p: 0.5,
+              slotProps={{
+                paper: {
+                  sx: {
+                    mt: 1.5,
+                    borderRadius: 3,
+                    boxShadow: '0 8px 30px rgba(0,0,0,0.1)',
+                    minWidth: 200,
+                    p: 0.5,
+                  },
                 },
               }}
               sx={{
@@ -196,33 +236,6 @@ const Navbar = () => {
             </Menu>
           </Box>
 
-          {/* LOGO - Mobile */}
-          <Box
-            sx={{
-              display: { xs: 'flex', md: 'none' },
-              flexGrow: 1,
-              alignItems: 'center',
-              cursor: 'pointer',
-            }}
-            onClick={() => navigate('/')}
-          >
-            <TravelExploreIcon sx={{ fontSize: 28, color: 'primary.main', mr: 1 }} />
-            <Typography
-              variant="h6"
-              noWrap
-              sx={{
-                fontFamily: "'Outfit', 'Inter', sans-serif",
-                fontWeight: 900,
-                letterSpacing: '.5px',
-                background: 'linear-gradient(135deg, #E4405F 0%, #405DE6 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-              }}
-            >
-              TaskSocial
-            </Typography>
-          </Box>
-
           {/* Actions - Desktop */}
           <Box sx={{ flexGrow: 1 }} />
           <Box sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: 1 }}>
@@ -230,14 +243,14 @@ const Navbar = () => {
               startIcon={<HomeIcon />}
               onClick={() => handleNavigate('/')}
               sx={{
-                borderRadius: 4,
+                borderRadius: 999,
                 textTransform: 'none',
                 fontWeight: 600,
                 px: 2,
                 color: location.pathname === '/' ? 'primary.main' : 'text.secondary',
-                backgroundColor: location.pathname === '/' ? 'rgba(228, 64, 95, 0.08)' : 'transparent',
+                backgroundColor: location.pathname === '/' ? 'rgba(228, 64, 95, 0.1)' : 'transparent',
                 '&:hover': {
-                  backgroundColor: location.pathname === '/' ? 'rgba(228, 64, 95, 0.12)' : 'rgba(0, 0, 0, 0.04)',
+                  backgroundColor: location.pathname === '/' ? 'rgba(228, 64, 95, 0.14)' : 'rgba(0, 0, 0, 0.04)',
                 },
               }}
             >
@@ -251,7 +264,7 @@ const Navbar = () => {
                   startIcon={<AccountCircleIcon />}
                   onClick={() => handleNavigate('/profile')}
                   sx={{
-                    borderRadius: 4,
+                    borderRadius: 999,
                     textTransform: 'none',
                     fontWeight: 600,
                     px: 2,
@@ -285,7 +298,7 @@ const Navbar = () => {
                     startIcon={<LogoutIcon />}
                     onClick={handleLogout}
                     sx={{
-                      borderRadius: 4,
+                      borderRadius: 999,
                       textTransform: 'none',
                       fontWeight: 600,
                     }}
@@ -300,7 +313,7 @@ const Navbar = () => {
                   variant="text"
                   onClick={() => handleNavigate('/login')}
                   sx={{
-                    borderRadius: 4,
+                    borderRadius: 999,
                     textTransform: 'none',
                     fontWeight: 600,
                     px: 2.5,
@@ -313,13 +326,13 @@ const Navbar = () => {
                   color="primary"
                   onClick={() => handleNavigate('/signup')}
                   sx={{
-                    borderRadius: 4,
+                    borderRadius: 999,
                     textTransform: 'none',
                     fontWeight: 'bold',
                     px: 3,
-                    boxShadow: 'none',
+                    boxShadow: '0 10px 20px rgba(228,64,95,0.25)',
                     '&:hover': {
-                      boxShadow: 'none',
+                      boxShadow: '0 12px 24px rgba(228,64,95,0.32)',
                     },
                   }}
                 >

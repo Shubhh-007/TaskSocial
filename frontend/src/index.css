@@ -33,3 +33,69 @@ html, body {
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
+
+/* Playful Glassmorphism Background Blobs */
+.bg-blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(95px);
+  opacity: 0.38;
+  z-index: 0;
+  pointer-events: none;
+  animation: floatAround 25s infinite alternate ease-in-out;
+}
+
+.blob-pink {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, #ff9ebb 0%, #e4405f 100%);
+  top: -100px;
+  left: -50px;
+  animation-duration: 22s;
+}
+
+.blob-blue {
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, #a2b4ff 0%, #405de6 100%);
+  bottom: -150px;
+  right: -100px;
+  animation-duration: 30s;
+  animation-delay: -5s;
+}
+
+.blob-yellow {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, #ffe17d 0%, #ffc107 100%);
+  top: 35%;
+  left: 65%;
+  animation-duration: 25s;
+  animation-delay: -10s;
+}
+
+@keyframes floatAround {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translate(40px, 60px) scale(1.15) rotate(120deg);
+  }
+  66% {
+    transform: translate(-30px, 90px) scale(0.9) rotate(240deg);
+  }
+  100% {
+    transform: translate(0, 0) scale(1) rotate(360deg);
+  }
+}
+
+/* Playful Bounce Animations */
+.playful-bounce {
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.playful-bounce:hover {
+  transform: translateY(-6px) scale(1.02);
+}
+.playful-bounce:active {
+  transform: translateY(-2px) scale(0.98);
+}
